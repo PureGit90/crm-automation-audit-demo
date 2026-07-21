@@ -1,0 +1,80 @@
+[
+  {
+    "execution_id": "ex-8841",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-06-28T14:02:11Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "error", "error": "Cannot read property 'ownerId' of undefined -- field 'contact_owner' not found on payload, expected 'hubspot_owner_id'", "continueOnFail": true},
+      {"node": "Slack Notify Owner", "status": "skipped", "reason": "no owner assigned, node had no recipient"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  },
+  {
+    "execution_id": "ex-8852",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-06-30T09:14:44Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "error", "error": "Cannot read property 'ownerId' of undefined -- field 'contact_owner' not found on payload, expected 'hubspot_owner_id'", "continueOnFail": true},
+      {"node": "Slack Notify Owner", "status": "skipped", "reason": "no owner assigned, node had no recipient"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  },
+  {
+    "execution_id": "ex-8899",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-07-01T11:47:02Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "error", "error": "Cannot read property 'ownerId' of undefined -- field 'contact_owner' not found on payload, expected 'hubspot_owner_id'", "continueOnFail": true},
+      {"node": "Slack Notify Owner", "status": "skipped", "reason": "no owner assigned, node had no recipient"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  },
+  {
+    "execution_id": "ex-8905",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-07-02T08:33:19Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "error", "error": "Cannot read property 'ownerId' of undefined -- field 'contact_owner' not found on payload, expected 'hubspot_owner_id'", "continueOnFail": true},
+      {"node": "Slack Notify Owner", "status": "skipped", "reason": "no owner assigned, node had no recipient"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  },
+  {
+    "execution_id": "ex-8877",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-06-29T16:20:55Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "error", "error": "Cannot read property 'ownerId' of undefined -- field 'contact_owner' not found on payload, expected 'hubspot_owner_id'", "continueOnFail": true},
+      {"node": "Slack Notify Owner", "status": "skipped", "reason": "no owner assigned, node had no recipient"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  },
+  {
+    "execution_id": "ex-8720",
+    "workflow_name": "New Lead Router",
+    "started_at": "2026-06-10T10:05:33Z",
+    "status": "success",
+    "nodes": [
+      {"node": "HubSpot Webhook Trigger", "status": "success"},
+      {"node": "Set Lead Fields", "status": "success"},
+      {"node": "Assign Owner (Round Robin)", "status": "success"},
+      {"node": "Slack Notify Owner", "status": "success"},
+      {"node": "Tag Contact as Routed", "status": "success"}
+    ]
+  }
+]

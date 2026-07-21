@@ -1,0 +1,16 @@
+contact_id,email,first_name,last_name,pipeline_stage,lead_source,owner,created_date,last_activity_date,lifecycle_stage
+1001,jsmith@acme-corp.com,John,Smith,New Lead,Website Form,,2026-06-28,2026-06-28,lead
+1002,jsmith@acme-corp.com,John,Smith,Qualified,Website Form,Dana R.,2026-06-28,2026-07-15,marketingqualifiedlead
+1003,maria.g@brightpath.io,Maria,Garcia,New Lead,Webinar,,2026-06-30,2026-06-30,lead
+1004,tom.oneill@northwind.co,Tom,O'Neill,Negotiation,Referral,Dana R.,2026-05-02,2026-07-18,opportunity
+1005,priya.k@vertexsolutions.com,Priya,Kumar,New Lead,Website Form,,2026-06-25,2026-06-25,lead
+1006,rjohnson@delta-group.com,Robert,Johnson,Closed Won,Referral,Dana R.,2026-04-11,2026-05-01,customer
+1007,l.chen@summitworks.com,Lisa,Chen,New Lead,Website Form,,2026-07-01,2026-07-01,lead
+1008,mfoster@ironclad-svcs.com,Mark,Foster,Qualified,Webinar,Dana R.,2026-06-10,2026-06-11,marketingqualifiedlead
+1009,akhan@parallelrow.com,Aisha,Khan,New Lead,Website Form,,2026-06-27,2026-06-27,lead
+1010,d.nguyen@brightpath.io,David,Nguyen,New Lead,Chat Widget,,2026-07-02,2026-07-02,lead
+1011,jsmith@acme-corp.com,J.,Smith,New Lead,Website Form,,2026-07-05,2026-07-05,lead
+1012,swalters@meridianco.com,Sarah,Walters,New Lead,Website Form,,2026-06-29,2026-06-29,lead
+1013,b.oconnor@harbor-tech.com,Brian,O'Connor,Negotiation,Referral,Dana R.,2026-05-20,2026-07-16,opportunity
+1014,tyler.reed@fieldstone.io,Tyler,Reed,New Lead,Webinar,,2026-06-26,2026-06-26,lead
+1015,priya.k@vertexsolutions.com,P.,Kumar,New Lead,Chat Widget,,2026-07-03,2026-07-03,lead

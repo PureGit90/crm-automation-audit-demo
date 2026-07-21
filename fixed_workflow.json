@@ -1,0 +1,85 @@
+{
+  "name": "New Lead Router (Fixed)",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "hubspot-new-lead",
+        "httpMethod": "POST"
+      },
+      "name": "HubSpot Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "email", "value": "={{$json[\"properties\"][\"email\"][\"value\"]}}" },
+            { "name": "hubspot_owner_id", "value": "={{$json[\"properties\"][\"hubspot_owner_id\"][\"value\"]}}" }
+          ]
+        }
+      },
+      "name": "Set Lead Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [420, 300],
+      "notes": "FIX: field renamed from 'contact_owner' to 'hubspot_owner_id' to match the actual HubSpot webhook payload key. This was the root cause of the silent routing failure -- the old Set node wrote to a field name the next node never read from."
+    },
+    {
+      "parameters": {
+        "resource": "roundRobin",
+        "additionalFields": {}
+      },
+      "name": "Assign Owner (Round Robin)",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [640, 300],
+      "onError": "continueErrorOutput",
+      "notes": "FIX: onError changed from silent continueOnFail (swallowed the error, workflow still reported 'success') to continueErrorOutput, which routes failures to an explicit error branch instead of hiding them."
+    },
+    {
+      "parameters": {
+        "channel": "#leads-routed",
+        "text": "=New lead {{$json[\"email\"]}} assigned to {{$json[\"hubspot_owner_id\"]}}"
+      },
+      "name": "Slack Notify Owner",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [860, 220]
+    },
+    {
+      "parameters": {
+        "channel": "#automation-alerts",
+        "text": "=ALERT: Lead routing failed for {{$json[\"email\"]}} -- owner assignment error, manual follow-up needed. Execution: {{$execution.id}}"
+      },
+      "name": "Slack Alert -- Routing Failure",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [860, 400],
+      "notes": "NEW: this branch did not exist before. Previously a failed 'Assign Owner' node just skipped the Slack notify step with no alert anywhere -- leads silently sat unrouted. Now a failure is impossible to miss."
+    },
+    {
+      "parameters": {
+        "value1": "={{$json[\"tags\"]}}",
+        "operation": "notContains",
+        "value2": "routed"
+      },
+      "name": "Tag Contact as Routed",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 1,
+      "position": [1080, 220]
+    }
+  ],
+  "connections": {
+    "HubSpot Webhook Trigger": { "main": [[{ "node": "Set Lead Fields", "type": "main", "index": 0 }]] },
+    "Set Lead Fields": { "main": [[{ "node": "Assign Owner (Round Robin)", "type": "main", "index": 0 }]] },
+    "Assign Owner (Round Robin)": {
+      "main": [
+        [{ "node": "Slack Notify Owner", "type": "main", "index": 0 }],
+        [{ "node": "Slack Alert -- Routing Failure", "type": "main", "index": 0 }]
+      ]
+    },
+    "Slack Notify Owner": { "main": [[{ "node": "Tag Contact as Routed", "type": "main", "index": 0 }]] }
+  }
+}
